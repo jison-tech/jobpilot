@@ -5,7 +5,7 @@ import json
 import threading
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from sqlalchemy import desc
@@ -13,8 +13,8 @@ from sqlalchemy.orm import Session
 
 from app.db.database import SessionLocal
 from app.db.models import (
-    AppSetting,
     ApplicationDraft,
+    AppSetting,
     Job,
     MasterProfile,
     ResumeVariant,
@@ -106,7 +106,7 @@ async def run_autopilot_cycle(
             return {"ok": False, "error": "Autopilot is already running."}
         state.running = True
         state.last_error = ""
-        state.last_started_at = datetime.now(timezone.utc).isoformat()
+        state.last_started_at = datetime.now(UTC).isoformat()
 
     prepare_flag = state.auto_prepare_forms if auto_prepare_forms is None else auto_prepare_forms
     summary = {
@@ -299,10 +299,10 @@ async def run_autopilot_cycle(
     finally:
         with state._lock:
             state.running = False
-            state.last_finished_at = datetime.now(timezone.utc).isoformat()
+            state.last_finished_at = datetime.now(UTC).isoformat()
             if state.schedule_enabled:
                 state.next_run_at = (
-                    datetime.now(timezone.utc) + timedelta(hours=state.interval_hours)
+                    datetime.now(UTC) + timedelta(hours=state.interval_hours)
                 ).isoformat()
 
 
@@ -314,7 +314,7 @@ def _finalize_summary(db: Session, summary: dict) -> dict:
 
 def _scheduler_loop() -> None:
     while not state._stop_event.is_set():
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         if state.schedule_enabled and not state.running:
             if not state.next_run_at:
                 state.next_run_at = (now + timedelta(hours=state.interval_hours)).isoformat()
@@ -347,7 +347,7 @@ def update_schedule(db: Session, enabled: bool, interval_hours: int, auto_prepar
     _save_setting(db, "autopilot_interval_hours", state.interval_hours)
     _save_setting(db, "autopilot_prepare_forms", state.auto_prepare_forms)
     if enabled:
-        state.next_run_at = (datetime.now(timezone.utc) + timedelta(hours=state.interval_hours)).isoformat()
+        state.next_run_at = (datetime.now(UTC) + timedelta(hours=state.interval_hours)).isoformat()
         start_scheduler_thread()
     else:
         state.next_run_at = None

@@ -3,7 +3,7 @@ from __future__ import annotations
 import hmac
 import json
 import secrets
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy.orm import Session
 
@@ -22,7 +22,7 @@ def issue_approval_token(db: Session, draft: ApplicationDraft) -> str:
         raise ApprovalRequiredError(f"Draft in status '{draft.status}' cannot be approved for submission.")
     token = secrets.token_urlsafe(32)
     draft.approval_token = token
-    draft.approved_at = datetime.now(timezone.utc)
+    draft.approved_at = datetime.now(UTC)
     draft.status = "approved"
     db.commit()
     db.refresh(draft)
@@ -69,7 +69,7 @@ def execute_submit(
     job = db.query(Job).filter(Job.id == draft.job_id).first()
     if result["status"] == "submitted":
         draft.status = "submitted"
-        draft.submitted_at = datetime.now(timezone.utc)
+        draft.submitted_at = datetime.now(UTC)
         draft.error_message = ""
         if job:
             old_status = job.status

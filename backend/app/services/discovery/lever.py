@@ -21,7 +21,7 @@ async def fetch_lever(company_name: str, board_slug: str) -> list[DiscoveredJobD
         cats = item.get("categories") or {}
         loc = cats.get("location") or ""
         if cats.get("allLocations"):
-            all_locs = [l for l in cats["allLocations"] if l]
+            all_locs = [loc_item for loc_item in cats["allLocations"] if loc_item]
             if all_locs:
                 loc = ", ".join(dict.fromkeys(all_locs))
         desc_parts = [strip_html(item.get("description", ""))]
