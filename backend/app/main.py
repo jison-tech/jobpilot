@@ -10,7 +10,8 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
-from app.api import applications, autopilot, jobs, profile, resumes, settings as settings_api, sources, sync
+from app.api import applications, autopilot, jobs, profile, resumes, sources, sync
+from app.api import settings as settings_api
 from app.config import RESUMES_DIR, SCREENSHOTS_DIR, settings
 from app.db.database import engine, init_db
 from app.logging_config import setup_logging

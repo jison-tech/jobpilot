@@ -4,9 +4,8 @@ from io import BytesIO
 from pathlib import Path
 
 from docx import Document
-from pypdf import PdfReader
-
 from pydantic import BaseModel, Field
+from pypdf import PdfReader
 
 from app.schemas.profile import (
     CommonAnswers,

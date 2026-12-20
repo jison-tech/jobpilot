@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import (
     Boolean,
@@ -18,7 +18,7 @@ from app.db.database import Base
 
 
 def utcnow() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 class AppSetting(Base):
@@ -93,10 +93,10 @@ class Job(Base):
     applied_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
-    resumes: Mapped[list["ResumeVariant"]] = relationship(
+    resumes: Mapped[list[ResumeVariant]] = relationship(
         back_populates="job", cascade="all, delete-orphan", order_by="desc(ResumeVariant.created_at)"
     )
-    drafts: Mapped[list["ApplicationDraft"]] = relationship(
+    drafts: Mapped[list[ApplicationDraft]] = relationship(
         back_populates="job", cascade="all, delete-orphan", order_by="desc(ApplicationDraft.created_at)"
     )
 
@@ -115,7 +115,7 @@ class ResumeVariant(Base):
     pdf_filename: Mapped[str] = mapped_column(String(255), default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
-    job: Mapped["Job"] = relationship(back_populates="resumes")
+    job: Mapped[Job] = relationship(back_populates="resumes")
 
 
 class ApplicationDraft(Base):
@@ -146,8 +146,8 @@ class ApplicationDraft(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
-    job: Mapped["Job"] = relationship(back_populates="drafts")
-    resume_variant: Mapped["ResumeVariant | None"] = relationship()
+    job: Mapped[Job] = relationship(back_populates="drafts")
+    resume_variant: Mapped[ResumeVariant | None] = relationship()
 
 
 class StatusHistory(Base):

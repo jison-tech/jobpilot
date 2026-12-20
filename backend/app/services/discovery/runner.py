@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy.orm import Session
 
@@ -142,7 +142,7 @@ def ingest_discovered_jobs(
 
 
 async def run_discovery(db: Session, include_remotive: bool = True, include_email_alerts: bool = False) -> DiscoveryRun:
-    run = DiscoveryRun(started_at=datetime.now(timezone.utc))
+    run = DiscoveryRun(started_at=datetime.now(UTC))
     db.add(run)
     db.commit()
 
@@ -155,14 +155,14 @@ async def run_discovery(db: Session, include_remotive: bool = True, include_emai
         run.sources_checked += 1
         try:
             jobs = await fetch_for_source(src)
-            src.last_synced_at = datetime.now(timezone.utc)
+            src.last_synced_at = datetime.now(UTC)
             src.last_job_count = len(jobs)
             src.last_error = ""
             all_items.extend(jobs)
         except Exception as exc:
             err = f"{src.company_name} ({src.ats_type}:{src.board_slug}): {exc}"
             src.last_error = str(exc)[:500]
-            src.last_synced_at = datetime.now(timezone.utc)
+            src.last_synced_at = datetime.now(UTC)
             errors.append(err)
         db.commit()
         # Polite pause between sources
@@ -188,7 +188,7 @@ async def run_discovery(db: Session, include_remotive: bool = True, include_emai
     run.filtered_out = filtered
     run.new_saved = saved
     run.errors_json = json.dumps(errors)
-    run.finished_at = datetime.now(timezone.utc)
+    run.finished_at = datetime.now(UTC)
     db.commit()
     db.refresh(run)
     return run

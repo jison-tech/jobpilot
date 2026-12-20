@@ -1,14 +1,14 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import desc, func, or_
 from sqlalchemy.orm import Session
 
 from app.db.database import get_db
-from app.db.models import AppSetting, ApplicationDraft, Job, MasterProfile, StatusHistory
+from app.db.models import ApplicationDraft, AppSetting, Job, MasterProfile, StatusHistory
 from app.schemas.job import BulkStatusUpdate, JobImportRequest, JobNotesUpdate, JobStatusUpdate
 from app.schemas.profile import MasterProfileData
 from app.services.analyzer import analyze_job_against_profile
@@ -254,7 +254,7 @@ def update_job_status(job_id: int, req: JobStatusUpdate, db: Session = Depends(g
     if req.notes is not None:
         job.notes = req.notes
     if req.status == "applied" and job.applied_at is None:
-        job.applied_at = datetime.now(timezone.utc)
+        job.applied_at = datetime.now(UTC)
     db.add(
         StatusHistory(
             job_id=job.id,
@@ -291,7 +291,7 @@ def bulk_status(req: BulkStatusUpdate, db: Session = Depends(get_db)):
         old = job.status
         job.status = req.status
         if req.status == "applied" and job.applied_at is None:
-            job.applied_at = datetime.now(timezone.utc)
+            job.applied_at = datetime.now(UTC)
         db.add(StatusHistory(job_id=job.id, from_status=old, to_status=req.status, reason="Bulk action"))
         db.commit()
         enqueue_job_sync(db, job)

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Protocol
 
 import httpx
@@ -67,7 +67,7 @@ class ServiceAccountGspreadSync:
                 ])
 
             existing_ids = {str(v): idx + 2 for idx, v in enumerate(ws.col_values(1)[1:])}
-            now_iso = datetime.now(timezone.utc).isoformat()
+            now_iso = datetime.now(UTC).isoformat()
             for rec in records:
                 row = [
                     str(rec.get("job_id", "")),
@@ -169,7 +169,7 @@ def flush_sync_queue(db: Session, provider: SheetSyncProvider | None = None) -> 
         latest_by_job[item.job_id] = json.loads(item.payload_json)
 
     ok, msg = prov.upsert_records(list(latest_by_job.values()))
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     for item in pending:
         item.attempts += 1
         if ok:

@@ -1,14 +1,14 @@
 from __future__ import annotations
 
-import json
 import queue
 import threading
 import time
+from collections.abc import Callable
 from concurrent.futures import Future
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from app.config import BROWSER_PROFILE_DIR, SCREENSHOTS_DIR, settings
 from app.schemas.application import FormFieldEntry
@@ -112,7 +112,7 @@ class PlaywrightWorker:
         return self._context
 
     def _cleanup_expired(self) -> None:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         expired = [did for did, s in self._sessions.items() if s.expires_at < now]
         for did in expired:
             sess = self._sessions.pop(did, None)
@@ -170,7 +170,7 @@ class PlaywrightWorker:
                     target_frame=target_frame,
                     adapter_name=get_adapter(ats_type).name,
                     submit_selectors=get_adapter(ats_type).submit_selectors,
-                    expires_at=datetime.now(timezone.utc) + timedelta(minutes=settings.DRAFT_SESSION_TTL_MINUTES),
+                    expires_at=datetime.now(UTC) + timedelta(minutes=settings.DRAFT_SESSION_TTL_MINUTES),
                 )
                 return {
                     "status": "needs_manual_action",
@@ -197,7 +197,7 @@ class PlaywrightWorker:
                 pass
             page.screenshot(path=str(preview_path), full_page=True)
 
-            expires_at = datetime.now(timezone.utc) + timedelta(minutes=settings.DRAFT_SESSION_TTL_MINUTES)
+            expires_at = datetime.now(UTC) + timedelta(minutes=settings.DRAFT_SESSION_TTL_MINUTES)
             self._sessions[draft_id] = LiveDraftSession(
                 draft_id=draft_id,
                 page=page,
@@ -224,7 +224,7 @@ class PlaywrightWorker:
         """Called ONLY by submitter.py AFTER hard approval-token verification."""
         def _do():
             sess = self._sessions.get(draft_id)
-            if not sess or sess.expires_at < datetime.now(timezone.utc):
+            if not sess or sess.expires_at < datetime.now(UTC):
                 return {
                     "status": "needs_manual_action",
                     "error": "Live browser session expired. Open the job URL and submit manually with your tailored PDF.",
