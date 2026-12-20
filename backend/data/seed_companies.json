@@ -1,0 +1,93 @@
+[
+  {
+    "company_name": "Razorpay",
+    "ats_type": "greenhouse",
+    "board_slug": "razorpaysoftwareprivatelimited",
+    "careers_url": "https://razorpay.com/jobs/",
+    "enabled": true
+  },
+  {
+    "company_name": "Groww",
+    "ats_type": "greenhouse",
+    "board_slug": "groww",
+    "careers_url": "https://groww.in/careers",
+    "enabled": true
+  },
+  {
+    "company_name": "Stripe",
+    "ats_type": "greenhouse",
+    "board_slug": "stripe",
+    "careers_url": "https://stripe.com/jobs",
+    "enabled": true
+  },
+  {
+    "company_name": "Databricks",
+    "ats_type": "greenhouse",
+    "board_slug": "databricks",
+    "careers_url": "https://www.databricks.com/company/careers",
+    "enabled": true
+  },
+  {
+    "company_name": "Rubrik",
+    "ats_type": "greenhouse",
+    "board_slug": "rubrik",
+    "careers_url": "https://www.rubrik.com/company/careers",
+    "enabled": true
+  },
+  {
+    "company_name": "Cloudflare",
+    "ats_type": "greenhouse",
+    "board_slug": "cloudflare",
+    "careers_url": "https://www.cloudflare.com/careers/",
+    "enabled": true
+  },
+  {
+    "company_name": "InMobi",
+    "ats_type": "greenhouse",
+    "board_slug": "inmobi",
+    "careers_url": "https://www.inmobi.com/company/careers",
+    "enabled": true
+  },
+  {
+    "company_name": "CRED",
+    "ats_type": "lever",
+    "board_slug": "cred",
+    "careers_url": "https://careers.cred.club/",
+    "enabled": true
+  },
+  {
+    "company_name": "Meesho",
+    "ats_type": "lever",
+    "board_slug": "meesho",
+    "careers_url": "https://www.meesho.io/careers",
+    "enabled": true
+  },
+  {
+    "company_name": "Paytm",
+    "ats_type": "lever",
+    "board_slug": "paytm",
+    "careers_url": "https://paytm.com/careers/",
+    "enabled": true
+  },
+  {
+    "company_name": "Freshworks",
+    "ats_type": "smartrecruiters",
+    "board_slug": "Freshworks",
+    "careers_url": "https://www.freshworks.com/company/careers/",
+    "enabled": true
+  },
+  {
+    "company_name": "Bosch India",
+    "ats_type": "smartrecruiters",
+    "board_slug": "BoschGroup",
+    "careers_url": "https://www.bosch.in/careers/",
+    "enabled": true
+  },
+  {
+    "company_name": "Sarvam AI",
+    "ats_type": "ashby",
+    "board_slug": "sarvam",
+    "careers_url": "https://www.sarvam.ai/careers",
+    "enabled": true
+  }
+]
