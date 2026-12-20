@@ -1,0 +1,9 @@
+Python
+FastAPI
+React.js
+TypeScript
+Generative AI
+SQLite
+Tailwind CSS
+Test Automation
+GitHub + CI/CD
