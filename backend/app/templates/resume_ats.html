@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ contact.full_name }} — Resume</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Calibri, Arial, Helvetica, sans-serif;
+      color: #111827;
+      font-size: 9.6pt;
+      line-height: 1.38;
+    }
+    header {
+      border-bottom: 1.5px solid #1e293b;
+      padding-bottom: 6px;
+      margin-bottom: 9px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 18pt;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #0f172a;
+    }
+    .headline {
+      font-size: 10pt;
+      color: #334155;
+      margin-top: 1px;
+      font-weight: 600;
+    }
+    .contact {
+      font-size: 8.6pt;
+      color: #475569;
+      margin-top: 3px;
+    }
+    .contact a { color: #1d4ed8; text-decoration: none; }
+    section { margin-bottom: 9px; }
+    h2 {
+      font-size: 9.4pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #0f172a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 2px;
+      margin-bottom: 5px;
+    }
+    .summary { color: #1f2937; text-align: left; }
+    .skill-row { margin-bottom: 2px; }
+    .skill-label { font-weight: 700; color: #0f172a; }
+    .entry { margin-bottom: 6px; }
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .entry-title { font-weight: 700; color: #0f172a; font-size: 9.6pt; }
+    .entry-sub { color: #334155; font-size: 8.8pt; font-weight: 500; }
+    .entry-date { color: #475569; font-size: 8.6pt; white-space: nowrap; }
+    ul { margin: 2px 0 0 16px; }
+    li { margin-bottom: 1.5px; color: #1f2937; }
+    .edu-meta { color: #475569; font-size: 8.8pt; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{{ contact.full_name }}</h1>
+    {% if headline %}<div class="headline">{{ headline }}</div>{% endif %}
+    <div class="contact">
+      {% set parts = [] %}
+      {% if contact.location %}{% set _ = parts.append(contact.location) %}{% endif %}
+      {% if contact.phone %}{% set _ = parts.append(contact.phone) %}{% endif %}
+      {% if contact.email %}{% set _ = parts.append(contact.email) %}{% endif %}
+      {{ parts | join(" · ") }}
+      {% if contact.linkedin_url %} · <a href="{{ contact.linkedin_url }}">LinkedIn</a>{% endif %}
+      {% if contact.github_url %} · <a href="{{ contact.github_url }}">GitHub</a>{% endif %}
+      {% if contact.portfolio_url %} · <a href="{{ contact.portfolio_url }}">Portfolio</a>{% endif %}
+    </div>
+  </header>
+
+  {% if summary %}
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">{{ summary }}</p>
+  </section>
+  {% endif %}
+
+  {% if skills %}
+  <section>
+    <h2>Technical Skills</h2>
+    {% for label, items in skills %}
+    <div class="skill-row"><span class="skill-label">{{ label }}:</span> {{ items | join(", ") }}</div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if experience %}
+  <section>
+    <h2>Experience</h2>
+    {% for item in experience %}
+    <div class="entry">
+      <div class="entry-head">
+        <div>
+          <span class="entry-title">{{ item.role }}</span>
+          <span class="entry-sub"> — {{ item.company }}{% if item.location %}, {{ item.location }}{% endif %}</span>
+        </div>
+        <span class="entry-date">{{ item.dates }}</span>
+      </div>
+      {% if item.bullets %}
+      <ul>
+        {% for b in item.bullets %}<li>{{ b }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if projects %}
+  <section>
+    <h2>Projects</h2>
+    {% for item in projects %}
+    <div class="entry">
+      <div class="entry-head">
+        <div>
+          <span class="entry-title">{{ item.title }}</span>
+          {% if item.tech_stack %}<span class="entry-sub"> | {{ item.tech_stack }}</span>{% endif %}
+          {% if item.link %} · <a href="{{ item.link }}" style="font-size:8.4pt;color:#1d4ed8;text-decoration:none;">Link</a>{% endif %}
+        </div>
+        <span class="entry-date">{{ item.dates }}</span>
+      </div>
+      {% if item.bullets %}
+      <ul>
+        {% for b in item.bullets %}<li>{{ b }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if education %}
+  <section>
+    <h2>Education</h2>
+    {% for edu in education %}
+    <div class="entry">
+      <div class="entry-head">
+        <div>
+          <span class="entry-title">{{ edu.degree }}{% if edu.branch %}, {{ edu.branch }}{% endif %}</span>
+          <span class="entry-sub"> — {{ edu.institution }}{% if edu.location %}, {{ edu.location }}{% endif %}</span>
+        </div>
+        <span class="entry-date">{% if edu.start_year %}{{ edu.start_year }} – {% endif %}{{ edu.grad_year }}</span>
+      </div>
+      {% if edu.cgpa_or_score %}<div class="edu-meta">Score / CGPA: {{ edu.cgpa_or_score }}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if certifications %}
+  <section>
+    <h2>Certifications</h2>
+    <ul>
+      {% for c in certifications %}<li>{{ c }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if achievements %}
+  <section>
+    <h2>Achievements</h2>
+    <ul>
+      {% for a in achievements %}<li>{{ a }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</body>
+</html>
